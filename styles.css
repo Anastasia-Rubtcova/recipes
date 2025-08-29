@@ -1,0 +1,318 @@
+@font-face {
+    font-family: "montserrat-alternates";
+    src:
+        url("./fonts/montserrat-alternates-regular.woff") format("woff"),
+        url("./fonts/montserrat-alternates-regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+}
+
+/* Сброс стилей */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    background-color: transparent;
+    border: none;
+}
+
+body {
+    font-family: "montserrat-alternates";
+    background-color: #ededed;
+    padding-left: 40px;
+    padding-top: 20px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #000;
+    display: flex;
+}
+
+.img {
+    width: 240px;
+    height: 240px;
+    border-radius: 15px;
+    margin-right: 20px;
+}
+
+#list {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+}
+
+.item {
+    display: flex;
+    margin-bottom: 25px;
+    justify-content: space-between;
+}
+
+.inf-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dropbtn {
+    background-color: #aac3d4;
+    color: rgb(0, 0, 0);
+    max-width: 122px;
+    width: 100%;
+    max-height: 50px;
+    height: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.dropbtn:hover,
+.dropbtn:focus {
+    background-color: #95aab9;
+}
+
+.dropdown {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ededed;
+    padding: 7px;
+    border-radius: 10px;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.show {
+    display: inline-block;
+}
+
+.icon {
+    cursor: pointer;
+    padding: 5px;
+    max-width: 33px;
+    width: 100%;
+    max-height: 35px;
+    height: 100%;
+    border-radius: 3px;
+}
+
+.icon-delete:focus,
+.icon-delete:hover {
+    background-color: #ed8585;
+}
+
+.icon-edit:focus,
+.icon-edit:hover {
+    background-color: #93ed85;
+}
+
+.btn-container {
+    display: flex;
+    flex-direction: row;
+    margin-top: 20px;
+}
+
+.delete-data-btn {
+    background-color: #aac3d4;
+    max-width: 103px;
+    width: 100%;
+    max-height: 50px;
+    height: 100%;
+    color: rgb(0, 0, 0);
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.delete-data-btn:hover,
+.delete-data-btn:focus {
+    background-color: #95aab9;
+}
+
+.det {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdowncont1 {
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.title {
+    margin-bottom: 15px;
+    font-size: 60px;
+}
+
+.recept {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 30px;
+    max-width: 750px;
+    width: 100%;
+    font-size: 16px;
+}
+
+.item-container {
+    display: flex;
+    align-items: center;
+    margin-right: 35px;
+}
+
+.h2 {
+    font-size: 20px;
+}
+
+/* Модальный (фон) */
+#modalDelete {
+    display: none;
+    /* Скрыто по умолчанию */
+}
+
+#modalEdit {
+    display: block;
+    /* Скрыто по умолчанию */
+}
+
+.modal {
+    /* display: none;
+    Скрыто по умолчанию */
+    position: fixed;
+    /* Оставаться на месте */
+    z-index: 1;
+    /* Сидеть на вершине */
+    left: 0;
+    top: 0;
+    width: 100%;
+    /* Полная ширина */
+    height: 100%;
+    /* Полная высота */
+    overflow: auto;
+    /* Включите прокрутку, если это необходимо */
+    background-color: rgb(0, 0, 0);
+    /* Цвет запасной вариант */
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Чёрный с непрозрачностью */
+}
+
+/* Модальное содержание/коробка */
+.modal-content {
+    position: relative;
+    background-color: #fefefe;
+    margin: 15% auto;
+    /* 15% сверху и по центру */
+    padding: 30px 40px;
+    border: 1px solid #888;
+    width: 620px;
+    /* Может быть больше или меньше, в зависимости от размера экрана */
+    border-radius: 20px;
+
+}
+
+.modal-content-title {
+    margin-bottom: 15px;
+}
+
+.modal-content-text {
+    margin-bottom: 15px;
+}
+
+.modal-content-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.modal-content-button {
+    padding: 10px 15px;
+    margin-right: 10px;
+    background-color: #a0aec0;
+    color: white;
+    border-radius: 10px;
+}
+
+.modal-content-button:hover {
+    background-color: #bdbec1;
+}
+
+.modal-content-button:active {
+    background-color: #516074;
+}
+
+.modal-content-button:last-child {
+    background-color: #3182ce;
+}
+
+.modal-content-button:last-child:hover {
+    background-color: #70b1ed;
+}
+
+.modal-content-button:last-child:active {
+    background-color: #0a5194;
+}
+
+.modal-content-svg {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+
+.modal-content-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.content-form-label {
+    display: flex;
+    align-items: baseline;
+}
+
+.modal-content-form input {
+    border: 1px solid #516074;
+    margin-left: 15px;
+    border-radius: 10px;
+    padding: 7px 25px;
+    margin-top: 10px;
+}
+
+.modal-content-form textarea {
+    margin-left: 15px;
+    border-radius: 10px;
+    padding: 7px 25px;
+    margin-top: 10px;
+}
